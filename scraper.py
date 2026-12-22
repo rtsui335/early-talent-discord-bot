@@ -1,8 +1,14 @@
+import argparse
 import hashlib
+import math
 import json
 import os
 import re
+from datetime import datetime, timezone
 from pathlib import Path
+from time import sleep
+
+from programs import collect_programs
 
 import requests
 from bs4 import BeautifulSoup
@@ -14,7 +20,7 @@ SOURCE_URL = (
 )
 
 SEEN_FILE = Path("opportunities.json")
-WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
+MAX_ALERTS = 5
 
 
 # Strong evidence that the opportunity targets underclassmen.
@@ -164,9 +170,21 @@ def get_category(job):
     return "General Early Talent"
 
 
+NAMED_PROGRAMS = (
+    "expedition ey", "explore microsoft", "microsoft explore", "discovery internship",
+    "possibilities series", "emerging leaders series", "early insights",
+    "futurefocus", "student immersion program",
+)
+
+
 def classify_early_talent(job):
+    if "program_key" in job:
+        return "official", "Employer program watchlist"
     text = f"{job['company']} {job['role']}".lower()
 
+    for name in NAMED_PROGRAMS:
+        if re.search(rf"\b{re.escape(name)}\b", text):
+            return "possible", name
     for keyword in STRONG_EARLY_TALENT:
         if keyword in text:
             return "strong", keyword
@@ -180,38 +198,55 @@ def classify_early_talent(job):
 
 def job_id(job):
     # Remove tracking parameters before hashing.
-    clean_link = job["link"].split("?")[0].rstrip("/")
+    clean_link = job.get("program_key") or job["link"].split("?")[0].rstrip("/")
 
     return hashlib.sha256(
         clean_link.encode("utf-8")
     ).hexdigest()
 
 
-def load_seen():
+def load_state():
     if not SEEN_FILE.exists():
-        return set()
+        return set(), {}
+    with SEEN_FILE.open() as file:
+        values = json.load(file)
+    if isinstance(values, list):
+        values = {"sent": values, "pending": {}}
+    sent, pending = values["sent"], values["pending"]
+    if not isinstance(sent, list) or not all(isinstance(v, str) for v in sent) or not isinstance(pending, dict):
+        raise ValueError("Invalid delivery state in opportunities.json")
+    return set(sent), {key: item for key, item in pending.items() if key not in sent}
 
-    with open(SEEN_FILE, "r") as file:
-        return set(json.load(file))
+
+def load_seen():
+    return load_state()[0]
 
 
-def save_seen(seen):
-    with open(SEEN_FILE, "w") as file:
-        json.dump(sorted(seen), file, indent=2)
+def save_state(seen, pending):
+    temporary = SEEN_FILE.with_suffix(".tmp")
+    with temporary.open("w") as file:
+        # Pending insertion order is delivery order across runs.
+        json.dump({"sent": sorted(seen), "pending": pending}, file, indent=2)
+        file.write("\n")
+    temporary.replace(SEEN_FILE)
 
 
 def send_discord(job, confidence, matched_keyword):
-    if not WEBHOOK_URL:
+    webhook = os.getenv("DISCORD_WEBHOOK_URL")
+    if not webhook:
         raise RuntimeError("DISCORD_WEBHOOK_URL is not set.")
 
     category = get_category(job)
 
     if confidence == "strong":
         confidence_text = "Freshman / Sophomore Targeted"
+    elif confidence == "official":
+        confidence_text = "Employer program listing"
     else:
         confidence_text = "Possible Early Talent"
 
     payload = {
+        "allowed_mentions": {"parse": []},
         "embeds": [
             {
                 "title": "New Early Talent Opportunity",
@@ -229,7 +264,7 @@ def send_discord(job, confidence, matched_keyword):
                     },
                     {
                         "name": "Location",
-                        "value": job["location"],
+                        "value": job["location"] or "See listing",
                         "inline": True,
                     },
                     {
@@ -253,82 +288,89 @@ def send_discord(job, confidence, matched_keyword):
         ]
     }
 
-    response = requests.post(
-        WEBHOOK_URL,
-        json=payload,
-        timeout=30,
-    )
-    response.raise_for_status()
+    for attempt in range(3):
+        try:
+            response = requests.post(
+                webhook, json=payload, params={"wait": "true"},
+                timeout=30, allow_redirects=False,
+            )
+        except requests.RequestException:
+            raise RuntimeError("Discord delivery could not be confirmed.") from None
+        if response.status_code == 200:
+            try:
+                receipt = response.json()
+            except ValueError:
+                raise RuntimeError("Discord returned no valid message receipt.") from None
+            if isinstance(receipt, dict) and receipt.get("id"):
+                return
+            raise RuntimeError("Discord returned no message ID.")
+        if response.status_code != 429 or attempt == 2:
+            raise RuntimeError(f"Discord returned HTTP {response.status_code}.")
+        try:
+            delay = float(response.headers["Retry-After"])
+        except (KeyError, ValueError, TypeError):
+            raise RuntimeError("Discord supplied no usable retry delay.") from None
+        if not math.isfinite(delay) or not 0 <= delay <= 30:
+            raise RuntimeError("Discord asked to retry in a later run.")
+        sleep(max(0.25, delay))
 
 
-def main():
-    print("Checking for early talent opportunities...")
+def normalized_title(job):
+    return re.sub(r"[^a-z0-9]+", " ", f"{job['company']} {job['role']}".lower()).strip()
 
-    readme = get_readme()
-    jobs = parse_jobs(readme)
 
-    print(f"Parsed {len(jobs)} total internships.")
-
-    # Parser health check
-    if len(jobs) < 50:
-        raise RuntimeError(
-            f"Only parsed {len(jobs)} jobs. "
-            "Simplify's format may have changed."
-        )
-
-    matches = []
-
+def matches_for(jobs, programs):
+    matches = {}
+    for job in programs:
+        confidence, keyword = classify_early_talent(job)
+        matches[job_id(job)] = (job, confidence, keyword)
     for job in jobs:
         confidence, keyword = classify_early_talent(job)
+        if confidence and not any(
+            normalized_title(program).rstrip(" 0123456789") in normalized_title(job)
+            for program in programs
+        ):
+            matches.setdefault(job_id(job), (job, confidence, keyword))
+    return matches
 
-        if confidence:
-            matches.append((job, confidence, keyword))
 
-    print(f"Found {len(matches)} early-talent matches.")
-
-    seen = load_seen()
-
-    # Initialize without spamming Discord.
-    if not seen:
-        for job, _, _ in matches:
-            seen.add(job_id(job))
-
-        save_seen(seen)
-
-        print(
-            f"Initialized with {len(seen)} existing "
-            "early-talent opportunities."
-        )
-        print("No Discord notifications sent.")
+def main(dry_run=False):
+    print("Checking early-talent listings and employer program pages...")
+    current = datetime.now(timezone.utc)
+    year = current.year + (current.month >= 9)
+    programs = collect_programs(year)
+    try:
+        jobs = parse_jobs(get_readme())
+        if len(jobs) < 50:
+            print(f"WARNING: Only parsed {len(jobs)} Simplify listings; skipping that source.")
+            jobs = []
+    except requests.RequestException:
+        print("WARNING: Could not read SimplifyJobs; continuing with employer pages.")
+        jobs = []
+    matches = matches_for(jobs, programs)
+    seen, pending = load_state()
+    for key, item in matches.items():
+        if key not in seen:
+            pending[key] = item
+    print(f"Parsed {len(jobs)} Simplify listings; verified {len(programs)} employer programs; {len(pending)} pending.")
+    if dry_run:
+        for _, (job, confidence, _) in list(pending.items())[:MAX_ALERTS]:
+            print(f"Preview [{confidence}]: {job['company']} | {job['role']} | {job['link']}")
+        print("Dry run: no Discord messages or changes.")
         return
-
-    new_count = 0
-
-    for job, confidence, keyword in matches:
-        identifier = job_id(job)
-
-        if identifier in seen:
-            continue
-
-        print(
-            f"NEW: [{confidence}] "
-            f"{job['company']} - {job['role']}"
-        )
-
-        send_discord(
-            job,
-            confidence,
-            keyword,
-        )
-
-        seen.add(identifier)
-        new_count += 1
-
-    save_seen(seen)
-
-    print(f"Found {new_count} new opportunities.")
-    print("Done!")
+    if not pending:
+        return
+    save_state(seen, pending)
+    for key, (job, confidence, keyword) in list(pending.items())[:MAX_ALERTS]:
+        send_discord(job, confidence, keyword)
+        seen.add(key)
+        del pending[key]
+        save_state(seen, pending)
+        print(f"Sent: {job['company']} | {job['role']}")
+    print(f"{len(pending)} remain pending.")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true")
+    main(parser.parse_args().dry_run)
