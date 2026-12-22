@@ -5,9 +5,18 @@ on:
     - cron: "17 */3 * * *"
 
   workflow_dispatch:
+    inputs:
+      notify:
+        description: Send verified new alerts to Discord (main only)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+
+concurrency:
+  group: stackhacks-early-talent
+  cancel-in-progress: false
 
 jobs:
   check-opportunities:
@@ -16,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -25,12 +36,22 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Run tests
+        run: python -m unittest -v
+
+      - name: Preview opportunities without posting
+        if: github.event_name == 'workflow_dispatch' && (!inputs.notify || github.ref != 'refs/heads/main')
+        run: python scraper.py --dry-run
+
       - name: Check early talent opportunities
+        id: deliver
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.notify)
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python scraper.py
 
-      - name: Save seen opportunities
+      - name: Save confirmed deliveries
+        if: "!cancelled() && github.ref == 'refs/heads/main' && (steps.deliver.outcome == 'success' || steps.deliver.outcome == 'failure')"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,5 +62,6 @@ jobs:
             echo "No changes to save."
           else
             git commit -m "Update seen early talent opportunities"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
