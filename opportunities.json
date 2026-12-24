@@ -1,5 +1,6 @@
 {
   "sent": [
+    "11c9789761440f6d5f2aed3e51b2c67b6567ee123249e12675f688196f2e4cd1",
     "1cba5443c9bd595baf96b6f17baf551ce87307f1ced13407561d1daa1e0eb1be",
     "3da0c967b21528f7acc685f7de098320bc2c078e806c80ef2f66aca6ccf434be",
     "485db3883534bfcb27f83270e6aa20c9faa5764b2e757d1f6acfa2f932bd1054",
@@ -9,17 +10,5 @@
     "a4e180a182f23fac18d12e69a7b84b94d9ed1b020905e95225e006c3ee2fa701",
     "a58cb17e7475511a5c9a9b0f87030386008dc9008b7b1a6116e624b0382ade57"
   ],
-  "pending": {
-    "11c9789761440f6d5f2aed3e51b2c67b6567ee123249e12675f688196f2e4cd1": [
-      {
-        "company": "SEO",
-        "role": "Tech Developer First-Year Academy 2027",
-        "location": "Virtual / US",
-        "link": "https://airtable.com/appJ31tt47KUl44kV/pag19PqUspwn3q16r/form",
-        "program_key": "seo:tech developer first-year academy:2027"
-      },
-      "official",
-      "Official SEO program: first-year students; rolling applications through February 7, 2027"
-    ]
-  }
+  "pending": {}
 }
