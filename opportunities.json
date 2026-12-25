@@ -8,19 +8,8 @@
     "839b889351e0699748b881d5148698e38f2a9898b9da3b2016373f541cf96dc6",
     "99629bf445cee7f2843d435f55821bf8b0a8344475c10d1bfb4ee3785a557e9e",
     "a4e180a182f23fac18d12e69a7b84b94d9ed1b020905e95225e006c3ee2fa701",
-    "a58cb17e7475511a5c9a9b0f87030386008dc9008b7b1a6116e624b0382ade57"
+    "a58cb17e7475511a5c9a9b0f87030386008dc9008b7b1a6116e624b0382ade57",
+    "c5f29a18ba1091c4a259f78c2d6c3504c85fa413e2b75b4d631e9e0a3a050e53"
   ],
-  "pending": {
-    "c5f29a18ba1091c4a259f78c2d6c3504c85fa413e2b75b4d631e9e0a3a050e53": [
-      {
-        "company": "IMC",
-        "role": "Launchpad 2027 (Software Engineering / Quant Trading)",
-        "location": "Chicago, IL (selected participants' travel, hotel and meals covered)",
-        "link": "https://www.imc.com/us/careers/students-graduates/programs/launchpad",
-        "program_key": "imc:launchpad:2027"
-      },
-      "official",
-      "Second-years graduating Sep 2028–Jul 2029. Rolling review; choose one track. [Software (late March/early April)](https://www.imc.com/us/careers/jobs/5039502101/apply) or [Quant Trading (Mar 18–19)](https://www.imc.com/us/careers/jobs/5040483101/apply). Potential accelerated summer 2028 interviews."
-    ]
-  }
+  "pending": {}
 }
