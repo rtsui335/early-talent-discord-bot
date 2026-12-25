@@ -11,5 +11,28 @@
     "a58cb17e7475511a5c9a9b0f87030386008dc9008b7b1a6116e624b0382ade57",
     "c5f29a18ba1091c4a259f78c2d6c3504c85fa413e2b75b4d631e9e0a3a050e53"
   ],
-  "pending": {}
+  "pending": {
+    "258f533f5645e454c2af31ab71d279a9c0931dbfb2e4e81293242f6424180d49": [
+      {
+        "company": "Jane Street",
+        "role": "FTTP 2027",
+        "location": "New York, NY (travel, housing and meals provided)",
+        "link": "https://www.janestreet.com/apply-fttp-nyc/",
+        "program_key": "jane street:fttp:2027"
+      },
+      "official",
+      "Mar 21–25, 2027. First-year undergraduates interested in STEM, trading and technology; no finance experience required. Apply to the nearest location."
+    ],
+    "b89c5f645e46e7ede91bb5c528ac74b609605f381caaf5181739fd1e390634b6": [
+      {
+        "company": "Jane Street",
+        "role": "Bridge 2027 (Strategy and Product)",
+        "location": "New York, NY (travel, housing and meals provided)",
+        "link": "https://www.janestreet.com/apply-bridge-nyc/",
+        "program_key": "jane street:bridge:2027"
+      },
+      "official",
+      "Apr 8–10, 2027 (availability requested by form). First- and second-year undergraduates; explore strategy, technology, finance and operations. No finance experience required."
+    ]
+  }
 }
