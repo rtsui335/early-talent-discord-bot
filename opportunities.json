@@ -14,5 +14,17 @@
     "b89c5f645e46e7ede91bb5c528ac74b609605f381caaf5181739fd1e390634b6",
     "c5f29a18ba1091c4a259f78c2d6c3504c85fa413e2b75b4d631e9e0a3a050e53"
   ],
-  "pending": {}
+  "pending": {
+    "c0437cca5e7f88e8c39a07a4d723308074581ffa29cada73b0813d26256a75e7": [
+      {
+        "company": "Duolingo",
+        "role": "Thrive 2027: Creative Technology, Technical Animator & Motion Designer",
+        "location": "Pittsburgh, PA (first two); Detroit, MI (Motion Designer)",
+        "link": "https://job-boards.greenhouse.io/embed/job_app?for=duolingo&token=8974248002",
+        "program_key": "duolingo:thrive-creative-tracks:2027"
+      },
+      "official",
+      "Paid ($34–36/hr), June 14–Aug 20. Aim for Jan 6, 2027 (descriptions say Jan 6; forms say Jan 7). All require a portfolio, transcript and at least two relevant design/animation courses. Creative Technology: CS/creative or technical degree, graphics/game engine/animation experience; graduation Winter 2028 or Spring/Summer 2029. Technical Animator: second-year animation, interactive media or related technical field, same graduation window. Motion Designer: second-year animation or related technical field, Fall/Winter 2028 or Spring/Summer 2029, animation software experience. Apply: [Creative Technology](https://job-boards.greenhouse.io/embed/job_app?for=duolingo&token=8974248002), [Technical Animator](https://job-boards.greenhouse.io/embed/job_app?for=duolingo&token=8974266002), [Motion Designer](https://job-boards.greenhouse.io/embed/job_app?for=duolingo&token=8974212002)."
+    ]
+  }
 }
