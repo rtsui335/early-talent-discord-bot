@@ -13,19 +13,8 @@
     "a6915e625f2cecd12aad31f0580efa9f93940ea96eafb12302324b098e187340",
     "b89c5f645e46e7ede91bb5c528ac74b609605f381caaf5181739fd1e390634b6",
     "c0437cca5e7f88e8c39a07a4d723308074581ffa29cada73b0813d26256a75e7",
-    "c5f29a18ba1091c4a259f78c2d6c3504c85fa413e2b75b4d631e9e0a3a050e53"
+    "c5f29a18ba1091c4a259f78c2d6c3504c85fa413e2b75b4d631e9e0a3a050e53",
+    "e2209cac53d96f2781d61c4a1d9e382a488f017950db0040c660c8eee78b7981"
   ],
-  "pending": {
-    "e2209cac53d96f2781d61c4a1d9e382a488f017950db0040c660c8eee78b7981": [
-      {
-        "company": "DRW",
-        "role": "Discover DRW 2027: Technology & Trading",
-        "location": "Chicago, IL",
-        "link": "https://job-boards.greenhouse.io/drweng/jobs/8470759",
-        "program_key": "drw:discover-drw:2027"
-      },
-      "official",
-      "Three-day spring programs; travel and hotel covered for selected participants. Apply by Jan 22, 2027. U.S. university students graduating Dec 2028–June 2029 in CS, math, statistics, physics or related fields; tech also includes computer engineering/ML and requires strong C++, Python or Java skills. Trading focuses on quantitative finance; no prior finance knowledge required for either track. Bring a resume and recent transcript. Strong participants may be fast-tracked for 2028 internship interviews. [Technology: Apr 5–7](https://job-boards.greenhouse.io/drweng/jobs/8470759) | [Trading: Mar 4–6 or Apr 1–3](https://job-boards.greenhouse.io/drweng/jobs/8470757)."
-    ]
-  }
+  "pending": {}
 }
