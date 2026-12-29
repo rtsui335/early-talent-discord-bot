@@ -5,6 +5,7 @@
     "258f533f5645e454c2af31ab71d279a9c0931dbfb2e4e81293242f6424180d49",
     "3da0c967b21528f7acc685f7de098320bc2c078e806c80ef2f66aca6ccf434be",
     "485db3883534bfcb27f83270e6aa20c9faa5764b2e757d1f6acfa2f932bd1054",
+    "56df18e8437512a2814b3c315229879a6228564b2eb23dc9d35a6232a5d9505c",
     "7961d284a07c17e3e9b353b9ce70c7df29de86125a4fadceca653b84d2c2b6de",
     "839b889351e0699748b881d5148698e38f2a9898b9da3b2016373f541cf96dc6",
     "99629bf445cee7f2843d435f55821bf8b0a8344475c10d1bfb4ee3785a557e9e",
@@ -14,30 +15,8 @@
     "b89c5f645e46e7ede91bb5c528ac74b609605f381caaf5181739fd1e390634b6",
     "c0437cca5e7f88e8c39a07a4d723308074581ffa29cada73b0813d26256a75e7",
     "c5f29a18ba1091c4a259f78c2d6c3504c85fa413e2b75b4d631e9e0a3a050e53",
-    "e2209cac53d96f2781d61c4a1d9e382a488f017950db0040c660c8eee78b7981"
+    "e2209cac53d96f2781d61c4a1d9e382a488f017950db0040c660c8eee78b7981",
+    "f2f4ee9fa191f4ab8583ace0fb23c9332a7c3f04cdc5798936a9c7e7e1f69b3e"
   ],
-  "pending": {
-    "f2f4ee9fa191f4ab8583ace0fb23c9332a7c3f04cdc5798936a9c7e7e1f69b3e": [
-      {
-        "company": "Five Rings",
-        "role": "QT Connect 2027 (US) - Quantitative Trading Discovery",
-        "location": "New York, NY",
-        "link": "https://job-boards.greenhouse.io/fiveringsllc/jobs/5473043008",
-        "program_key": "five rings:qt connect:2027"
-      },
-      "official",
-      "Apply by Jan 4, 2027. Two-day NYC program, Mar 11–12 or Apr 1–2. For students graduating Dec 2028 or Spring/Summer 2029 intending to major in STEM, interested in quant trading; no prior finance experience required. Travel and housing provided. Upload resume and most recent transcript showing full name and school."
-    ],
-    "56df18e8437512a2814b3c315229879a6228564b2eb23dc9d35a6232a5d9505c": [
-      {
-        "company": "Five Rings",
-        "role": "LINK 2027 - Software Development Intensive",
-        "location": "New York, NY",
-        "link": "https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008",
-        "program_key": "five rings:link:2027"
-      },
-      "official",
-      "Current sophomores (second-year university students): five-day software workshop Aug 9–13, 2027, covering C++/Python, networking and distributed systems. Selected students receive $2,000 stipend, travel to/from NYC, housing, breakfast and lunch. Upload resume and recent transcript showing full name and school. No application deadline published; apply while open."
-    ]
-  }
+  "pending": {}
 }
