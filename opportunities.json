@@ -3,6 +3,7 @@
     "11c9789761440f6d5f2aed3e51b2c67b6567ee123249e12675f688196f2e4cd1",
     "1cba5443c9bd595baf96b6f17baf551ce87307f1ced13407561d1daa1e0eb1be",
     "258f533f5645e454c2af31ab71d279a9c0931dbfb2e4e81293242f6424180d49",
+    "3c93011359b90cce29f7d136c7ef48897a291a7c3b641a2412b39777d74c4001",
     "3da0c967b21528f7acc685f7de098320bc2c078e806c80ef2f66aca6ccf434be",
     "485db3883534bfcb27f83270e6aa20c9faa5764b2e757d1f6acfa2f932bd1054",
     "56df18e8437512a2814b3c315229879a6228564b2eb23dc9d35a6232a5d9505c",
@@ -18,17 +19,5 @@
     "e2209cac53d96f2781d61c4a1d9e382a488f017950db0040c660c8eee78b7981",
     "f2f4ee9fa191f4ab8583ace0fb23c9332a7c3f04cdc5798936a9c7e7e1f69b3e"
   ],
-  "pending": {
-    "3c93011359b90cce29f7d136c7ef48897a291a7c3b641a2412b39777d74c4001": [
-      {
-        "company": "LLR Partners",
-        "role": "2027 Private Equity Case Competition & Diversity Collaborate",
-        "location": "Virtual (US)",
-        "link": "https://job-boards.greenhouse.io/llrpartnersjobs/jobs/4512321009",
-        "program_key": "llr partners:case competition and diversity collaborate:2027"
-      },
-      "official",
-      "Both programs: U.S. undergraduates graduating Dec 2028 or May 2029 interested in LLR's Summer 2028 Investment Team internship. Apply by Jan 3 (listing says Jan 3; form says Jan 4). Resume required. Case Competition: teams of 4; each applies individually and one emails all teammate names to hr@llrpartners.com. Round 1 due Jan 17; virtual finals Feb 15 evening; chance to win $1,000 each and interview early. Diversity Collaborate: Jan 27, 4–7 pm ET, virtual; no team needed. Designed to engage women and/or BIPOC students interested in finance/private equity; analyst panel, interview prep, case study and networking; selected participants may receive early Superday access. [Workshop application](https://job-boards.greenhouse.io/llrpartnersjobs/jobs/4479187009)."
-    ]
-  }
+  "pending": {}
 }
