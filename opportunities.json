@@ -19,5 +19,17 @@
     "e2209cac53d96f2781d61c4a1d9e382a488f017950db0040c660c8eee78b7981",
     "f2f4ee9fa191f4ab8583ace0fb23c9332a7c3f04cdc5798936a9c7e7e1f69b3e"
   ],
-  "pending": {}
+  "pending": {
+    "fd5ff38de9b10413e74b9e69f07b115c14241d2f9fe190e1bc813d5da04b2b77": [
+      {
+        "company": "Citadel",
+        "role": "2027 Fixed Income and Macro Central Bank Challenge",
+        "location": "New York, NY | Feb 25–27",
+        "link": "https://www.citadel.com/careers/programs-and-events/the-fixed-income-macro-central-bank-challenge/apply-new-york/",
+        "program_key": "citadel:fixed income and macro central bank challenge:nyc:2027"
+      },
+      "official",
+      "Apply by Jan 14, 2027. For undergraduates aged 18+ in good standing at U.S. (including territories/DC) or Canadian universities, graduating Dec 2028–June 2030, studying math, economics, statistics, physics, CS or another highly quantitative field. Individual application form is live and asks for resume and educational details; no teammate names requested. At the event, teams of four develop monetary policy recommendations. Citadel covers eligible travel, two hotel nights and meals for selected attendees. Cash prizes for winners; participants fast-tracked for Summer 2028 intern recruiting, not guaranteed an offer. Selected attendees notified the week of Jan 18. Review the program terms before applying."
+    ]
+  }
 }
